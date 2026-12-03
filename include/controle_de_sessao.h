@@ -8,5 +8,6 @@
 #define NOME_ARQUIVO_REGISTROS ".usuarios.txt"
 
 int transformarSenha(const char *senha, char *senha_transformada, int tamanho_senha_transformada);
+int buscarUsuario(const char *comando, const char *usuario, char *senha_guardada, int tamanho_senha_guardada);
 
 #endif

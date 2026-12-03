@@ -24,7 +24,7 @@ int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logad
     int usuario_existe = 0;
 
     if (strlen(usuario) <= TAMANHO_MAX_USUARIO) {
-        usuario_existe = buscarUsuario(usuario, senha_guardada, sizeof(senha_guardada));
+        usuario_existe = buscarUsuario("login", usuario, senha_guardada, sizeof(senha_guardada));
     }
 
     if (usuario_existe == -1) return EXIT_FAILURE;
@@ -62,40 +62,4 @@ int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logad
     printf("Sessao iniciada: %s\n", usuario);
 
     return EXIT_SUCCESS;
-}
-
-int buscarUsuario(const char *usuario, char *senha_guardada, int tamanho_senha_guardada) {
-    FILE *arquivo = fopen(NOME_ARQUIVO_REGISTROS, "r");
-
-    if (!arquivo) {
-        if (errno == ENOENT) return 0;
-
-        fprintf(stderr, "login: %s: nao foi possivel abrir o arquivo de usuarios: %s\n", NOME_ARQUIVO_REGISTROS, strerror(errno));
-        return -1;
-    }
-
-    char linha[TAMANHO_MAX_USUARIO + 1 + TAMANHO_SENHA_TRANSFORMADA + 2]; 
-    int encontrou = 0;
-
-    while (!encontrou && fgets(linha, sizeof(linha), arquivo) != NULL) {
-        char *usuario_arquivo = strtok(linha, " ");
-        char *senha_arquivo = strtok(NULL, " ");
-
-        if (!usuario_arquivo || !senha_arquivo || strcmp(usuario_arquivo, usuario) != 0) continue;
-
-        if (senha_guardada) {
-            if ((int) strlen(senha_arquivo) >= tamanho_senha_guardada) continue; // Ignora caso, de alguma forma, exista senha com mais que o maximo de tamanho
-
-            snprintf(senha_guardada, sizeof(senha_arquivo), "%s", senha_arquivo);
-        }
-
-        encontrou = 1;
-    }
-
-    if (fclose(arquivo) != 0) {
-        fprintf(stderr, "login: nao foi possivel fechar o arquivo de usuarios: %s\n", strerror(errno));
-        return -1;
-    }
-
-    return encontrou;
 }

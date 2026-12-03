@@ -25,3 +25,39 @@ int transformarSenha(const char *senha, char *senha_transformada, int tamanho_se
 
     return cifrarComHill(senha_transformada, CHAVE_SENHAS);
 }
+
+int buscarUsuario(const char *comando, const char *usuario, char *senha_guardada, int tamanho_senha_guardada) {
+    FILE *arquivo = fopen(NOME_ARQUIVO_REGISTROS, "r");
+
+    if (!arquivo) {
+        if (errno == ENOENT) return 0;
+
+        fprintf(stderr, "%s: %s: nao foi possivel abrir o arquivo de usuarios: %s\n", comando, NOME_ARQUIVO_REGISTROS, strerror(errno));
+        return -1;
+    }
+
+    char linha[TAMANHO_MAX_USUARIO + 1 + TAMANHO_SENHA_TRANSFORMADA + 2]; 
+    int encontrou = 0;
+
+    while (!encontrou && fgets(linha, sizeof(linha), arquivo) != NULL) {
+        char *usuario_arquivo = strtok(linha, " ");
+        char *senha_arquivo = strtok(NULL, " ");
+
+        if (!usuario_arquivo || !senha_arquivo || strcmp(usuario_arquivo, usuario) != 0) continue;
+
+        if (senha_guardada) {
+            if ((int) strlen(senha_arquivo) >= tamanho_senha_guardada) continue; // Ignora caso, de alguma forma, exista senha com mais que o maximo de tamanho
+
+            snprintf(senha_guardada, sizeof(senha_arquivo), "%s", senha_arquivo);
+        }
+
+        encontrou = 1;
+    }
+
+    if (fclose(arquivo) != 0) {
+        fprintf(stderr, "%s: nao foi possivel fechar o arquivo de usuarios: %s\n", comando, strerror(errno));
+        return -1;
+    }
+
+    return encontrou;
+}
