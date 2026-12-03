@@ -6,3 +6,10 @@ terminal.exe
 # Arquivo de usuarios #
 #######################
 usuarios.txt
+
+# Testes #
+##########
+tests/testes
+tests/testes.exe
+tests/area-de-teste/
+tests/resultados
