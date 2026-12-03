@@ -10,5 +10,6 @@ int cat(int contagem_argumentos, char *vetor_argumentos[]);
 int cesar(int contagem_argumentos, char *vetor_argumentos[]);
 int hill(int contagem_argumentos, char *vetor_argumentos[]);
 int registrar(int contagem_argumentos, char *vetor_argumentos[]);
+int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logado);
 
 #endif

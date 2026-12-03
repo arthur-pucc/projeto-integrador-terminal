@@ -4,10 +4,7 @@
 #include <errno.h>
 #include "../../include/comandos.h"
 #include "../../include/parser.h"
-
-#define TAMANHO_MAX_USUARIO 32
-#define TAMANHO_MAX_SENHA 32
-#define NOME_ARQUIVO_REGISTROS ".usuarios.txt"
+#include "../../include/controle_de_sessao.h"
 
 static int usuarioExiste(const char *usuario, const char *nome_arquivo);
 static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *nome_arquivo);

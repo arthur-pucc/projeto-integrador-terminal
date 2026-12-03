@@ -4,11 +4,14 @@
 #include <errno.h>
 #include "../include/chooser.h" /* Utiliza o arquivo como biblioteca, sendo possível utilizar os comandos dos arquivos dentro do projeto. */
 #include "../include/parser.h"
+#include "../include/controle_de_sessao.h"
 
 #define MAX_SIZE 4096
 #define MAX_ARGUMENTS 20
 
 int main() {
+    char usuario_logado[TAMANHO_MAX_USUARIO + 1] = "";
+
     while (1) {
         char *vetor_argumentos[MAX_ARGUMENTS];
         char comando[MAX_SIZE];
@@ -33,6 +36,6 @@ int main() {
 
         if (contagem_argumentos < 1) continue;
 
-        escolherComando(contagem_argumentos, vetor_argumentos);
+        escolherComando(contagem_argumentos, vetor_argumentos, usuario_logado);
     }
 }

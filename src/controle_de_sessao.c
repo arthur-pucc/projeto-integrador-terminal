@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include <string.h>
-#include "../include/senha.h"
+#include "../include/controle_de_sessao.h"
 #include "../include/hill.h"
 
 #define CHAVE_SENHAS "PROJETOPI"
