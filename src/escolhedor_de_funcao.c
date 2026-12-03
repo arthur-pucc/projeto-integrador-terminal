@@ -3,7 +3,7 @@
 #include <string.h>
 #include "../include/comandos.h"
 
-int escolherComando(int contagem_argumentos, char *vetor_argumentos[]) {
+int escolherComando(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logado) {
     char *comando = vetor_argumentos[0];
 
     if (strcmp(comando, "") == 0) {
@@ -20,6 +20,12 @@ int escolherComando(int contagem_argumentos, char *vetor_argumentos[]) {
         cat(contagem_argumentos, vetor_argumentos);
     } else if (strcmp(comando, "cesar") == 0) {
         cesar(contagem_argumentos, vetor_argumentos);
+    } else if (strcmp(comando, "hill") == 0) {
+        hill(contagem_argumentos, vetor_argumentos);
+    } else if (strcmp(comando, "registrar") == 0) {
+        registrar(contagem_argumentos, vetor_argumentos);
+    } else if (strcmp(comando, "login") == 0) {
+        login(contagem_argumentos, vetor_argumentos, usuario_logado);
     } else {
         printf("Comando invalido.");
         return EXIT_FAILURE;
