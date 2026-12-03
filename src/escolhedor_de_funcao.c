@@ -26,6 +26,10 @@ int escolherComando(int contagem_argumentos, char *vetor_argumentos[], char *usu
         registrar(contagem_argumentos, vetor_argumentos);
     } else if (strcmp(comando, "login") == 0) {
         login(contagem_argumentos, vetor_argumentos, usuario_logado);
+    } else if (strcmp(comando, "logout") == 0) {
+        logout(contagem_argumentos, usuario_logado);
+    } else if (strcmp(comando, "quem-sou") == 0) {
+        quemSou(contagem_argumentos, usuario_logado);
     } else {
         printf("Comando invalido.");
         return EXIT_FAILURE;

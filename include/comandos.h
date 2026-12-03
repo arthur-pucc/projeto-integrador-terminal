@@ -11,5 +11,7 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]);
 int hill(int contagem_argumentos, char *vetor_argumentos[]);
 int registrar(int contagem_argumentos, char *vetor_argumentos[]);
 int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logado);
+int logout(int contagem_argumentos, char *usuario_logado);
+int quemSou(int contagem_argumentos, char *usuario_logado);
 
 #endif
