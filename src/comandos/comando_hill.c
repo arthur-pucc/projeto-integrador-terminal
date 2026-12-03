@@ -154,6 +154,18 @@ int hill(int contagem_argumentos, char *vetor_argumentos[]) {
     return EXIT_SUCCESS;
 }
 
+int cifrarComHill(char *texto, const char *chave) {
+    int matriz_chave[3][3];
+    int n = montarMatriz(chave, matriz_chave);
+
+    if (n == 0) return EXIT_FAILURE;
+    if (inversoModulo26(calcularDeterminante(matriz_chave, n)) == -1) return EXIT_FAILURE;
+
+    aplicarHill(texto, strlen(texto), matriz_chave, n);
+
+    return EXIT_SUCCESS;
+}
+
 static int lerChaveDeArquivo(const char *nome_arquivo, char *chave, int tamanho_chave) {
     FILE *arquivo = fopen(nome_arquivo, "r");
 
