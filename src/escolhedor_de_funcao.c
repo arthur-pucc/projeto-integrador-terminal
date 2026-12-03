@@ -22,6 +22,8 @@ int escolherComando(int contagem_argumentos, char *vetor_argumentos[]) {
         cesar(contagem_argumentos, vetor_argumentos);
     } else if (strcmp(comando, "hill") == 0) {
         hill(contagem_argumentos, vetor_argumentos);
+    } else if (strcmp(comando, "registrar") == 0) {
+        registrar(contagem_argumentos, vetor_argumentos);
     } else {
         printf("Comando invalido.");
         return EXIT_FAILURE;
