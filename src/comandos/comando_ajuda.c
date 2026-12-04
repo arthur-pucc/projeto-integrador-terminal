@@ -27,7 +27,10 @@ int ajuda(int contagem_argumentos, char *vetor_argumentos[]) {
 
     char *comando = vetor_argumentos[1];
 
-    if (contagem_argumentos > 2 && !(strcmp(comando, "cesar") == 0 && contagem_argumentos == 3)) {
+    if (contagem_argumentos > 2
+        && !(strcmp(comando, "cesar") == 0 && contagem_argumentos == 3)
+        && !(strcmp(comando, "hill") == 0 && contagem_argumentos == 3)
+    ) {
         fprintf(stderr, "ajuda: informe apenas um comando\n");
         fprintf(stderr, "Uso: ajuda <comando>\n");
         return EXIT_FAILURE;
