@@ -19,8 +19,8 @@ int separarArgumentos(char *comando, char *vetor_argumentos[], int qtde_argument
         if (comando[i] == '\0') break; // Acaba ao final da string principal do comando
 
         if (contagem_argumentos >= qtde_argumentos_max) {
-            fprintf(stderr, "terminal: quantidade de argumentos invalida.\nQuantidade maxima: %d\n");
-            fprintf(stderr, "Quantidade de argumentos maxima: %d", qtde_argumentos_max)
+            fprintf(stderr, "terminal: quantidade de argumentos invalida.\n");
+            fprintf(stderr, "Quantidade de argumentos maxima: %d\n", qtde_argumentos_max);
             return -1;
         }
 

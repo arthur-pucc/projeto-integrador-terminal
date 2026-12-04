@@ -23,7 +23,7 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
     /* Verifica o tamanho do deslocamento; máximo que pode chegar é 3 (-25 ou +25); -100 ou 1000, por exemplo, lança erro
         Ajuda no tratamento do int overflow que converterStringParaInt() tem. */
     if (strlen(vetor_argumentos[4]) > 3) {
-        fprintf(stderr, "cesar: %d: deslocamento deve estar entre 0 e 25\n", vetor_argumentos[4]);
+        fprintf(stderr, "cesar: %s: deslocamento deve estar entre 0 e 25\n", vetor_argumentos[4]);
         return EXIT_FAILURE;
     }
 
@@ -79,7 +79,7 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
         }
         
         int caractere;
-        while ((caractere = fgetc(arquivo_origem) != EOF) {
+        while ((caractere = fgetc(arquivo_origem)) != EOF) {
             fputc(deslocar(caractere, deslocamento), arquivo_destino);
         }
         
