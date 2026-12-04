@@ -15,8 +15,10 @@ int main() {
     while (1) {
         char *vetor_argumentos[MAX_ARGUMENTS];
         char comando[MAX_SIZE];
+        
+        comando[MAX_SIZE - 1] = 'x'; // marca para delimitacao do fgets
 
-        if (fgets(comando, MAX_SIZE, stdin) == NULL) {
+        if (!fgets(comando, MAX_SIZE, stdin)) {
             if (ferror(stdin)) { // Trata erros incomuns
                 fprintf(stderr, "terminal: erro ao ler entrada: %s\n", strerror(errno));
                 return EXIT_FAILURE;
@@ -25,11 +27,21 @@ int main() {
             return EXIT_SUCCESS;
         }
         
+        if (comando[MAX_SIZE - 1] == '\0' && comando[MAX_SIZE - 2] != '\n') {
+            int caractere;
+            while ((caractere = fgetc(stdin)) != '\n' && caractere != EOF) {}
 
-        if (comando[0] == '\n') {
-            continue; // Ignora Enters puros, evitando Segmentation Fault com fget vazio
-        } else if (comando[strlen(comando) - 1] == '\n') {
-            comando[strlen(comando) - 1] = '\0';
+            fprintf(stderr, "terminal: linha muito longa (maximo %d caracteres)\n", MAX_SIZE - 2);
+            continue;
+        }
+        
+        int tamanho = strlen(comando);
+
+        // Ignora Enters puros e linhas que comecam com byte nulo, que bugam o strlen(resulta em 0)
+        if (tamanho == 0 || comando[0] == '\n') continue;
+
+        if (comando[tamanho - 1] == '\n') {
+            comando[tamanho - 1] = '\0';
         }
 
         int contagem_argumentos = separarArgumentos(comando, vetor_argumentos, MAX_ARGUMENTS);
