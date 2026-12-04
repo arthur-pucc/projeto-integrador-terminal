@@ -22,8 +22,8 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
 
     /* Verifica o tamanho do deslocamento; máximo que pode chegar é 3 (-25 ou +25); -100 ou 1000, por exemplo, lança erro
         Ajuda no tratamento do int overflow que converterStringParaInt() tem. */
-    if (vetor_argumentos[4][3] != '\0') {
-        fprintf(stderr, "cesar: %d: deslocamento deve estar entre 0 e 25\n", deslocamento);
+    if (strlen(vetor_argumentos[4]) > 3) {
+        fprintf(stderr, "cesar: %d: deslocamento deve estar entre 0 e 25\n", vetor_argumentos[4]);
         return EXIT_FAILURE;
     }
 
@@ -53,9 +53,13 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
 
         printf("%s\n", conteudo);
     } else if (strcmp(tipo, "-f") == 0) { // Aqui, 'conteudo' é o NOME do arquivo que será lido.
-        if ((strlen(conteudo) + 8 > TAMANHO_MAX_NOME_ARQUIVO && strcmp(modo, "cifrar") == 0)
-            || (strlen(conteudo) + 10 > TAMANHO_MAX_NOME_ARQUIVO && strcmp(modo, "decifrar") == 0)
-        ) {
+        char nome_arquivo_destino[TAMANHO_MAX_NOME_ARQUIVO];
+        const char *sufixo = (strcmp(modo, "cifrar") == 0) ? "cifrado" : "decifrado";
+
+        // snprintf consegue retornar o tamanho final APÓS juntar os textos. Serve para tratamento de erro posterior
+        int tamanho_nome = snprintf(nome_arquivo_destino, sizeof nome_arquivo_destino, "%s.%s", conteudo, sufixo);
+
+        if (tamanho_nome < 0 || tamanho_nome >= TAMANHO_MAX_NOME_ARQUIVO) {
             fprintf(stderr, "cesar: %s: nome para arquivo muito longo\n", conteudo);
             return EXIT_FAILURE;
         }
@@ -67,15 +71,6 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
             return EXIT_FAILURE;
         }
 
-        int caractere;
-        char nome_arquivo_destino[TAMANHO_MAX_NOME_ARQUIVO];
-
-        if (strcmp(modo, "cifrar") == 0) {
-            snprintf(nome_arquivo_destino, TAMANHO_MAX_NOME_ARQUIVO, "%s.cifrado", conteudo);
-        } else {
-            snprintf(nome_arquivo_destino, TAMANHO_MAX_NOME_ARQUIVO, "%s.decifrado", conteudo);
-        }
-
         FILE *arquivo_destino = fopen(nome_arquivo_destino, "w");
 
         if (arquivo_destino == NULL) {
@@ -83,8 +78,9 @@ int cesar(int contagem_argumentos, char *vetor_argumentos[]) {
             return EXIT_FAILURE;
         }
         
-        while ((caractere = deslocar(fgetc(arquivo_origem), deslocamento)) != EOF) {
-            fputc(caractere, arquivo_destino);
+        int caractere;
+        while ((caractere = fgetc(arquivo_origem) != EOF) {
+            fputc(deslocar(caractere, deslocamento), arquivo_destino);
         }
         
         if (ferror(arquivo_origem)) {
