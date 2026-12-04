@@ -31,7 +31,7 @@ int escolherComando(int contagem_argumentos, char *vetor_argumentos[], char *usu
     } else if (strcmp(comando, "quem-sou") == 0) {
         quemSou(contagem_argumentos, usuario_logado);
     } else {
-        printf("Comando invalido.");
+        fprintf(stderr, "terminal: %s comando invalido.\n", comando);
         return EXIT_FAILURE;
     }
     
