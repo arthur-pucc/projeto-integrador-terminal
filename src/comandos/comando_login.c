@@ -42,7 +42,7 @@ int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logad
         return EXIT_FAILURE;
     }
     
-    snprintf(usuario_logado, sizeof(usuario), "%s", usuario);
+    snprintf(usuario_logado, TAMANHO_MAX_USUARIO + 1, "%s", usuario);
     printf("Sessao iniciada: %s\n", usuario);
 
     return EXIT_SUCCESS;
