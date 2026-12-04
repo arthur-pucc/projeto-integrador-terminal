@@ -13,8 +13,8 @@ int main() {
     char usuario_logado[TAMANHO_MAX_USUARIO + 1] = "";
 
     while (1) {
-        char *vetor_argumentos[MAX_ARGUMENTS];
-        char comando[MAX_SIZE];
+        char *vetor_argumentos[MAX_ARGUMENTS] = { NULL };
+        char comando[MAX_SIZE] = "";
         
         comando[MAX_SIZE - 1] = 'x'; // marca para delimitacao do fgets
 
