@@ -5,8 +5,6 @@
 #include "../../include/comandos.h"
 #include "../../include/controle_de_sessao.h"
 
-int buscarUsuario(const char *usuario, char *senha_guardada, int tamanho_senha_guardada);
-
 int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logado) {
     if (contagem_argumentos != 2) {
         fprintf(stderr, "login: quantidade de argumentos invalida\n");
