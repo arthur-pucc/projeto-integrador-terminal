@@ -24,12 +24,12 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
     const char *usuario = vetor_argumentos[1];
     int usuario_existe = usuarioExiste(usuario, NOME_ARQUIVO_REGISTROS);
 
-    if (usuario_existe == 0) {
+    if (usuario_existe == 1) {
         fprintf(stderr, "registrar: usuario ja registrado\n");
         return EXIT_FAILURE;
     }
 
-    if (usuario_existe == EXIT_FAILURE) return EXIT_FAILURE;
+    if (usuario_existe == -1) return EXIT_FAILURE;
 
     char primeira_senha[TAMANHO_MAX_SENHA];
     char segunda_senha[TAMANHO_MAX_SENHA];
@@ -68,8 +68,9 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
         return EXIT_FAILURE;
     }
     
-    char *senha_transformada = senha;
+    char senha_transformada[TAMANHO_SENHA_TRANSFORMADA];
 
+    transformarSenha(primeira_senha, senha_transformada, sizeof(senha_transformada));
     fprintf(arquivo, "%s %s\n", usuario, senha_transformada);
 
     if (fclose(arquivo) != 0) {
@@ -84,8 +85,10 @@ static int usuarioExiste(const char *usuario, const char *nome_arquivo) {
     FILE *arquivo = fopen(nome_arquivo, "r");
 
     if (!arquivo) {
+        if (errno == ENOENT) return 0;
+
         fprintf(stderr, "registrar: %s: erro ao salvar usuario no arquivo: %s\n", nome_arquivo, strerror(errno));
-        return EXIT_FAILURE;
+        return -1;
     }
 
     char linha[TAMANHO_MAX_USUARIO + 1 + TAMANHO_MAX_SENHA]; // soma 1 por causa do limitador " "
@@ -95,14 +98,14 @@ static int usuarioExiste(const char *usuario, const char *nome_arquivo) {
         char *usuario_arquivo = vetor_linha[0];
 
         if (strcmp(usuario, usuario_arquivo) == 0) {
-            return 0;
+            return 1;
         }
     }
 
     if (fclose(arquivo) != 0) {
         fprintf(stderr, "registrar: %s: erro ao fechar arquivo de usuarios: %s\n", nome_arquivo, strerror(errno));
-        return EXIT_FAILURE;
+        return -1;
     }
 
-    return -1;
+    return 0;
 }
