@@ -103,7 +103,7 @@ int ajuda(int contagem_argumentos, char *vetor_argumentos[]) {
     } else if (strcmp(comando, "registrar") == 0) {
         printf("Cria uma conta de usuario. A senha e pedida duas vezes.\n");
         printf("Sintaxe: registrar <usuario>\n");
-        printf("    ** Usuario: de 1 a %d caracteres, apenas letras sem acento, numeros e '_'.\n", TAMANHO_MAX_USUARIO);
+        printf("    ** Usuario: de 1 a %d caracteres, apenas letras sem acento, numeros, '_' e '-'.\n", TAMANHO_MAX_USUARIO);
         printf("    ** Senha: de %d a %d caracteres.\n", TAMANHO_MIN_SENHA, TAMANHO_MAX_SENHA);
         printf("    ** A senha nao e gravada em texto puro: passa pela Cifra de Hill antes de ser salva.\n");
         printf("Exemplo: registrar ana\n");
