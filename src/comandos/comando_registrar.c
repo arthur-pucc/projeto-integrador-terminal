@@ -3,7 +3,6 @@
 #include <string.h>
 #include <errno.h>
 #include "../../include/comandos.h"
-#include "../../include/parser.h"
 #include "../../include/controle_de_sessao.h"
 
 static int usuarioValido(const char *usuario);
@@ -25,7 +24,7 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
 
     if (!usuarioValido(usuario)) {
         fprintf(stderr, "registrar: nome de usuario invalido\n");
-        fprintf(stderr, "Use de 1 a %d letras, numeros, '_' ou '-'", TAMANHO_MAX_USUARIO);
+        fprintf(stderr, "Use de 1 a %d letras, numeros, '_' ou '-'\n", TAMANHO_MAX_USUARIO);
         return EXIT_FAILURE;
     }
 
@@ -64,13 +63,6 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
 }
 
 static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *nome_arquivo) {
-    FILE *arquivo = fopen(nome_arquivo, "a");
-
-    if (!arquivo) {
-        fprintf(stderr, "registrar: %s: erro ao salvar usuario no arquivo: %s\n", nome_arquivo, strerror(errno));
-        return EXIT_FAILURE;
-    }
-    
     char senha_transformada[TAMANHO_SENHA_TRANSFORMADA];
 
     if (transformarSenha(senha, senha_transformada, sizeof(senha_transformada)) == EXIT_FAILURE) {
@@ -78,6 +70,13 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
         return EXIT_FAILURE;
     }
 
+    FILE *arquivo = fopen(nome_arquivo, "a");
+
+    if (!arquivo) {
+        fprintf(stderr, "registrar: %s: erro ao salvar usuario no arquivo: %s\n", nome_arquivo, strerror(errno));
+        return EXIT_FAILURE;
+    }
+    
     fprintf(arquivo, "%s %s\n", usuario, senha_transformada);
 
     if (fclose(arquivo) != 0) {
