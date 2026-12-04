@@ -1,5 +1,7 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 #include "../include/controle_de_sessao.h"
 #include "../include/hill.h"
 
