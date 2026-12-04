@@ -27,23 +27,9 @@ int login(int contagem_argumentos, char *vetor_argumentos[], char *usuario_logad
 
     if (usuario_existe == -1) return EXIT_FAILURE;
 
-    char senha[TAMANHO_MAX_SENHA + 2];
+    char senha[TAMANHO_MAX_SENHA + 2]; // soma 2 pois fgets guarda \n e \0
     
-    printf("Digite a senha: ");
-    if (!fgets(senha, sizeof(senha), stdin)) {
-        fprintf(stderr, "login: erro ao ler a senha\n");
-        return EXIT_FAILURE;
-    }
-    
-    const int tamanho = strlen(senha);
-
-    if (tamanho > 0 && senha[tamanho - 1] == '\n') {
-        senha[tamanho - 1] = '\0';
-    } else {
-        fprintf(stderr, "login: senha muito longa (maximo %d caracteres)\n", tamanho - 2);
-        return EXIT_FAILURE;
-    }
-
+    if (lerSenha("login", "Senha: ", senha, sizeof(senha)) == EXIT_FAILURE) return EXIT_FAILURE;
     char senha_transformada[TAMANHO_SENHA_TRANSFORMADA];
 
     if (transformarSenha(senha, senha_transformada, sizeof(senha_transformada)) == EXIT_FAILURE) {

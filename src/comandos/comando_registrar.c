@@ -6,7 +6,6 @@
 #include "../../include/parser.h"
 #include "../../include/controle_de_sessao.h"
 
-static int usuarioExiste(const char *usuario, const char *nome_arquivo);
 static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *nome_arquivo);
 
 int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
@@ -31,22 +30,12 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
         return EXIT_FAILURE;
     }
 
-    char primeira_senha[TAMANHO_MAX_SENHA];
-    char segunda_senha[TAMANHO_MAX_SENHA];
+    char primeira_senha[TAMANHO_MAX_SENHA + 2]; // soma 2 pois fgets guarda \n e \0
+    char segunda_senha[TAMANHO_MAX_SENHA + 2];
 
-
-    printf("Informe a senha: ");
-    if (!fgets(primeira_senha, TAMANHO_MAX_SENHA, stdin)) {
-        fprintf(stderr, "registrar: erro ao ler entrada de senha: %s\n", strerror(errno));
-        return EXIT_FAILURE;
-    }
-
-    printf("Confirme a senha: ");
-    if (!fgets(segunda_senha, TAMANHO_MAX_SENHA, stdin)) {
-        fprintf(stderr, "registrar: erro ao ler entrada de senha: %s\n", strerror(errno));
-        return EXIT_FAILURE;
-    }
-
+    if (lerSenha("registrar", "Informe a senha: ", primeira_senha, sizeof(primeira_senha)) == EXIT_FAILURE) return EXIT_FAILURE;
+    if (lerSenha("registrar", "Confirme a senha: ", segunda_senha, sizeof(segunda_senha)) == EXIT_FAILURE) return EXIT_FAILURE;
+    
     if (strcmp(primeira_senha, segunda_senha) != 0) {
         fprintf(stderr, "registrar: senhas nao sao iguais\n");
         return EXIT_FAILURE;
@@ -70,7 +59,7 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
     
     char senha_transformada[TAMANHO_SENHA_TRANSFORMADA];
 
-    transformarSenha(primeira_senha, senha_transformada, sizeof(senha_transformada));
+    transformarSenha(senha, senha_transformada, sizeof(senha_transformada));
     fprintf(arquivo, "%s %s\n", usuario, senha_transformada);
 
     if (fclose(arquivo) != 0) {

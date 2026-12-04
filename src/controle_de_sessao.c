@@ -28,6 +28,32 @@ int transformarSenha(const char *senha, char *senha_transformada, int tamanho_se
     return cifrarComHill(senha_transformada, CHAVE_SENHAS);
 }
 
+int lerSenha(const char *comando, const char *mensagem_senha, char *senha, int tamanho_senha) {
+    printf("%s", mensagem_senha);
+    fflush(stdout);
+
+    if (!fgets(senha, tamanho_senha, stdin)) {
+        fprintf(stderr, "%s: erro ao ler a senha\n", comando);
+        return EXIT_FAILURE;
+    }
+
+    int tamanho = strlen(senha);
+
+    if (tamanho > 0 && senha[tamanho - 1] == '\n') {
+        senha[tamanho - 1] = '\0';
+    } else if (tamanho == tamanho_senha - 1) {
+        // O vetor enche antes do Enter e o resto da linha continua como entrada de novos comandos/argumentos.
+        int caractere;
+
+        while ((caractere = fgetc(stdin)) != '\n' && caractere != EOF) { }
+
+        fprintf(stderr, "%s: senha muito longa (maximo %d caracteres)\n", comando, tamanho_senha - 2);
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+
 int buscarUsuario(const char *comando, const char *usuario, char *senha_guardada, int tamanho_senha_guardada) {
     FILE *arquivo = fopen(NOME_ARQUIVO_REGISTROS, "r");
 
