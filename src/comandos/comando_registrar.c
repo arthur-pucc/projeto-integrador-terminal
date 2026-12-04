@@ -6,6 +6,7 @@
 #include "../../include/parser.h"
 #include "../../include/controle_de_sessao.h"
 
+static usuarioValido(const char *usuario);
 static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *nome_arquivo);
 
 int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
@@ -21,6 +22,13 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
     }
     
     const char *usuario = vetor_argumentos[1];
+
+    if (!usuarioValido(usuario)) {
+        fprintf(stderr, "registrar: nome de usuario invalido\n");
+        fprintf(stderr, "Use de 1 a %d letras, numeros, '_' ou '-'", TAMANHO_MAX_USUARIO);
+        return EXIT_FAILURE;
+    }
+
     int usuario_existe = buscarUsuario("registrar", usuario, NULL, 0);
     
     if (usuario_existe == -1) return EXIT_FAILURE;
@@ -34,8 +42,14 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
     char segunda_senha[TAMANHO_MAX_SENHA + 2];
 
     if (lerSenha("registrar", "Informe a senha: ", primeira_senha, sizeof(primeira_senha)) == EXIT_FAILURE) return EXIT_FAILURE;
-    if (lerSenha("registrar", "Confirme a senha: ", segunda_senha, sizeof(segunda_senha)) == EXIT_FAILURE) return EXIT_FAILURE;
     
+    if ((int) strlen(primeira_senha) < TAMANHO_MIN_SENHA) {
+        fprintf(stderr, "registrar: a senha deve ter pelo menos %d caracteres\n", TAMANHO_MIN_SENHA);
+        return EXIT_FAILURE;
+    }
+
+    if (lerSenha("registrar", "Confirme a senha: ", segunda_senha, sizeof(segunda_senha)) == EXIT_FAILURE) return EXIT_FAILURE;
+
     if (strcmp(primeira_senha, segunda_senha) != 0) {
         fprintf(stderr, "registrar: senhas nao sao iguais\n");
         return EXIT_FAILURE;
@@ -68,4 +82,24 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
     }
 
     return EXIT_SUCCESS;
+}
+
+static usuarioValido(const char *usuario) {
+    int tamanho = strlen(usuario);
+
+    if (tamanho == 0 || tamanho > TAMANHO_MAX_USUARIO) return 0;
+
+    for (int i = 0; i < tamanho; i++) {
+        char c = usuario[i];
+        int permitido = 
+            (c >= 'a' && c <= 'z')
+            || (c >= 'A' && c <= 'Z')
+            || (c >= '0' && c <= '9')
+            || c == '_'
+            || c == '-';
+
+        if (!permitido) return 0;
+    }
+
+    return 1;
 }
