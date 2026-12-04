@@ -29,14 +29,12 @@ int separarArgumentos(char *comando, char *vetor_argumentos[], int qtde_argument
                 i++;
                 vetor_argumentos[contagem_argumentos] = &comando[i];
                 
-                while (comando[i] != '"' && comando[i] != '\0') {
-                    i++;
+                while (comando[i] != '"' && comando[i] != '\0') i++;
 
-                    // Error Handler que identifica se aspas foram fechadas ou não
-                    if (comando[i] == '\0') {
-                        fprintf(stderr, "terminal: aspas abertas e nao fechadas\n");
-                        return -1;
-                    }
+                // Error Handler que identifica se aspas foram fechadas ou não
+                if (comando[i] == '\0') {
+                    fprintf(stderr, "terminal: aspas abertas e nao fechadas\n");
+                    return -1;
                 }
 
                 break;
@@ -45,14 +43,12 @@ int separarArgumentos(char *comando, char *vetor_argumentos[], int qtde_argument
                 i++;
                 vetor_argumentos[contagem_argumentos] = &comando[i];
                 
-                while (comando[i] != '\'' && comando[i] != '\0') {
-                    i++;
+                while (comando[i] != '\'' && comando[i] != '\0') i++;
                     
-                    // Error Handler que identifica se aspas foram fechadas ou não
-                    if (comando[i] == '\0') {
-                        fprintf(stderr, "terminal: aspas abertas e nao fechadas\n");
-                        return -1;
-                    }
+                // Error Handler que identifica se aspas foram fechadas ou não
+                if (comando[i] == '\0') {
+                    fprintf(stderr, "terminal: aspas abertas e nao fechadas\n");
+                    return -1;
                 }
 
                 break;
