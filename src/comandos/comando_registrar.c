@@ -6,7 +6,7 @@
 #include "../../include/parser.h"
 #include "../../include/controle_de_sessao.h"
 
-static usuarioValido(const char *usuario);
+static int usuarioValido(const char *usuario);
 static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *nome_arquivo);
 
 int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
@@ -55,7 +55,7 @@ int registrar(int contagem_argumentos, char *vetor_argumentos[]) {
         return EXIT_FAILURE;
     }
     
-    salvarUsuarioEmArquivo(usuario, primeira_senha, NOME_ARQUIVO_REGISTROS);
+    if (salvarUsuarioEmArquivo(usuario, primeira_senha, NOME_ARQUIVO_REGISTROS) == EXIT_FAILURE) return EXIT_FAILURE;
     
     printf("Usuario %s registrado com sucesso!\n", usuario);
 
@@ -73,7 +73,11 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
     
     char senha_transformada[TAMANHO_SENHA_TRANSFORMADA];
 
-    transformarSenha(senha, senha_transformada, sizeof(senha_transformada));
+    if (transformarSenha(senha, senha_transformada, sizeof(senha_transformada)) == EXIT_FAILURE) {
+        fprintf(stderr, "registrar: erro ao cifrar a senha\n");
+        return EXIT_FAILURE;
+    }
+
     fprintf(arquivo, "%s %s\n", usuario, senha_transformada);
 
     if (fclose(arquivo) != 0) {
@@ -84,7 +88,7 @@ static int salvarUsuarioEmArquivo(const char *usuario, char *senha, const char *
     return EXIT_SUCCESS;
 }
 
-static usuarioValido(const char *usuario) {
+static int usuarioValido(const char *usuario) {
     int tamanho = strlen(usuario);
 
     if (tamanho == 0 || tamanho > TAMANHO_MAX_USUARIO) return 0;
