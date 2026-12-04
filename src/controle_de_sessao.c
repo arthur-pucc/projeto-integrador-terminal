@@ -69,14 +69,14 @@ int buscarUsuario(const char *comando, const char *usuario, char *senha_guardada
 
     while (!encontrou && fgets(linha, sizeof(linha), arquivo) != NULL) {
         char *usuario_arquivo = strtok(linha, " ");
-        char *senha_arquivo = strtok(NULL, " ");
+        char *senha_arquivo = strtok(NULL, " \n"); // '\n' pois senha sempre tem quebra de linha para fgets ler corretamente
 
         if (!usuario_arquivo || !senha_arquivo || strcmp(usuario_arquivo, usuario) != 0) continue;
 
         if (senha_guardada) {
             if ((int) strlen(senha_arquivo) >= tamanho_senha_guardada) continue; // Ignora caso, de alguma forma, exista senha com mais que o maximo de tamanho
 
-            snprintf(senha_guardada, sizeof(senha_arquivo), "%s", senha_arquivo);
+            snprintf(senha_guardada, tamanho_senha_guardada, "%s", senha_arquivo);
         }
 
         encontrou = 1;
